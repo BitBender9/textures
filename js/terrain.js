@@ -145,12 +145,6 @@ function onMaterialChange(event)
 {
     const value = event.target.value.trim()
 
-    if (value === '')
-    {
-        setColorMaterial(DEFAULT_COLOR)
-        return
-    }
-
     if (/^#[0-9a-f]{8}$/i.test(value))
     {
         const r = Number('0x' + value.substr(1, 2)) / 255
@@ -161,7 +155,7 @@ function onMaterialChange(event)
         return
     }
 
-    if (/[.](jpg|png)$/i.test(value))
+    else if (/[.](jpg|png)$/i.test(value))
     {
         // Bare names like "dolphin.jpg" resolve under images/
         let url = value
@@ -182,10 +176,11 @@ function onMaterialChange(event)
         })
         return
     }
-    // Unrecognized: leave previous material unchanged
+
+    setColorMaterial(DEFAULT_COLOR)
+
 }
 
-// Based on MDN "Using textures in WebGL" loadTexture + CS 418 textures guide.
 function isPowerOf2(value)
 {
     return (value & (value - 1)) === 0
